@@ -488,7 +488,7 @@
                         <div style="font-size: 12px; color: #999; margin: 10px 0;">
                             Duration: ${skill.duration} | Level: ${skill.level}
                         </div>
-                        <button class="btn-primary">Start Learning</button>
+                        <button class="btn-primary" onclick="startLearning('${encodeURIComponent(skill.name)}')">Start Learning</button>
                     </div>
                 `).join('');
             } catch (error) {
@@ -593,13 +593,19 @@
                         <div style="font-size: 12px; color: #999; margin: 10px 0;">
                             Salary: ${job.salary} | Deadline: ${new Date(job.deadline).toLocaleDateString()}
                         </div>
-                        <button class="btn-primary">Apply Now</button>
+                        <button class="btn-primary" disabled title="Application link not available yet">Apply Now</button>
                     </div>
                 `).join('');
             } catch (error) {
                 document.getElementById('placementsContainer').innerHTML = 
                     `<p class="error">Failed to load placements. Please try again.</p>`;
             }
+        }
+
+        function startLearning(encodedName) {
+            showSection('chat');
+            document.getElementById('chatInput').value = 'Teach me ' + decodeURIComponent(encodedName);
+            document.getElementById('chatInput').focus();
         }
 
         // ============================================
