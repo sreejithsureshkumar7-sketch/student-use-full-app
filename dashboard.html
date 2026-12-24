@@ -24,13 +24,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            
         }
 
         .navbar-brand {
             font-size: 22px;
             font-weight: 700;
-            color: #667eea;
+            color: #1d4ed8;
         }
 
         .user-section {
@@ -43,7 +43,7 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: #667eea;
+            background: #1d4ed8;
             color: white;
             display: flex;
             align-items: center;
@@ -101,7 +101,7 @@
         }
 
         .nav-item.active {
-            background: #667eea;
+            background: #1d4ed8;
             color: white;
         }
 
@@ -138,15 +138,16 @@
 
         .card {
             background: white;
-            border-radius: 8px;
+            border: 1px solid #dfe3e8;
+            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            
             transition: all 0.3s;
         }
 
         .card:hover {
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-            transform: translateY(-2px);
+            
+            
         }
 
         .card-title {
@@ -164,7 +165,7 @@
 
         .btn-primary {
             padding: 8px 16px;
-            background: #667eea;
+            background: #1d4ed8;
             color: white;
             border: none;
             border-radius: 6px;
@@ -175,7 +176,7 @@
         }
 
         .btn-primary:hover {
-            background: #5568d3;
+            background: #1e40af;
         }
 
         .btn-secondary {
@@ -199,7 +200,7 @@
             height: 600px;
             background: white;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            
         }
 
         .chat-messages {
@@ -220,7 +221,7 @@
 
         .message.user {
             align-self: flex-end;
-            background: #667eea;
+            background: #1d4ed8;
             color: white;
             border-radius: 8px 2px 8px 8px;
         }
@@ -250,7 +251,7 @@
 
         .chat-send {
             padding: 10px 20px;
-            background: #667eea;
+            background: #1d4ed8;
             color: white;
             border: none;
             border-radius: 6px;
@@ -291,7 +292,7 @@
 
         .loading {
             text-align: center;
-            color: #667eea;
+            color: #1d4ed8;
             font-size: 13px;
             padding: 20px;
         }
@@ -301,7 +302,7 @@
             width: 16px;
             height: 16px;
             border: 2px solid #ddd;
-            border-top: 2px solid #667eea;
+            border-top: 2px solid #1d4ed8;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-right: 8px;
@@ -346,7 +347,7 @@
 </head>
 <body>
     <div class="navbar">
-        <div class="navbar-brand">🎓 StudentHub</div>
+        <div class="navbar-brand">StudentHub</div>
         <div class="user-section">
             <div class="user-avatar" id="userAvatar">U</div>
             <button class="logout-btn" onclick="logout()">Logout</button>
@@ -355,38 +356,38 @@
 
     <div class="container">
         <div class="sidebar">
-            <button class="nav-item active" onclick="showSection('dashboard')">📊 Dashboard</button>
-            <button class="nav-item" onclick="showSection('skills')">🤖 AI Skills</button>
-            <button class="nav-item" onclick="showSection('chat')">💬 AI Chat</button>
-            <button class="nav-item" onclick="showSection('notes')">📚 Verify Notes</button>
-            <button class="nav-item" onclick="showSection('placements')">💼 Placements</button>
+            <button class="nav-item active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="nav-item" onclick="showSection('skills')">AI Skills</button>
+            <button class="nav-item" onclick="showSection('chat')">AI Chat</button>
+            <button class="nav-item" onclick="showSection('notes')">Verify Notes</button>
+            <button class="nav-item" onclick="showSection('placements')">Placements</button>
         </div>
 
         <div class="main-content">
             <!-- DASHBOARD SECTION -->
             <div id="dashboard" class="section active">
-                <h2>Welcome to StudentHub! 👋</h2>
+                <h2>Welcome to StudentHub! </h2>
                 <div class="grid">
                     <div class="card">
-                        <div class="card-title">🤖 Learn AI Skills</div>
+                        <div class="card-title">Learn AI Skills</div>
                         <div class="card-description">Master AI concepts with interactive lessons and hands-on projects.</div>
                         <button class="btn-primary" onclick="showSection('skills')">Explore Skills</button>
                     </div>
 
                     <div class="card">
-                        <div class="card-title">💬 AI Tutor</div>
+                        <div class="card-title">AI Tutor</div>
                         <div class="card-description">Ask any question and get instant AI-powered explanations.</div>
                         <button class="btn-primary" onclick="showSection('chat')">Start Chat</button>
                     </div>
 
                     <div class="card">
-                        <div class="card-title">📚 Verify Notes</div>
+                        <div class="card-title">Verify Notes</div>
                         <div class="card-description">Upload notes and get AI-verified accuracy checks.</div>
                         <button class="btn-primary" onclick="showSection('notes')">Verify Notes</button>
                     </div>
 
                     <div class="card">
-                        <div class="card-title">💼 Job Placements</div>
+                        <div class="card-title">Job Placements</div>
                         <div class="card-description">Discover job opportunities and internships from top companies.</div>
                         <button class="btn-primary" onclick="showSection('placements')">Browse Jobs</button>
                     </div>
@@ -546,7 +547,7 @@
                     <div class="success">
                         <strong>Verification Complete!</strong><br>
                         Accuracy Score: ${(result.score * 100).toFixed(0)}%<br>
-                        ${result.isAccurate ? '✅ Notes are accurate!' : '⚠️ Some corrections needed'}
+                        ${result.isAccurate ? 'Notes are accurate!' : 'Some corrections needed'}
                     </div>
                     ${result.corrections.length > 0 ? `
                         <div style="margin-top: 15px;">
@@ -587,7 +588,7 @@
                 container.innerHTML = data.placements.map(job => `
                     <div class="card">
                         <div class="card-title">${job.company}</div>
-                        <div style="font-size: 13px; color: #667eea; margin: 5px 0;">${job.position}</div>
+                        <div style="font-size: 13px; color: #1d4ed8; margin: 5px 0;">${job.position}</div>
                         <div class="card-description">${job.description}</div>
                         <div style="font-size: 12px; color: #999; margin: 10px 0;">
                             Salary: ${job.salary} | Deadline: ${new Date(job.deadline).toLocaleDateString()}
